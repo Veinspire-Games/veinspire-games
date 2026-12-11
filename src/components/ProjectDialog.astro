@@ -1,0 +1,53 @@
+<dialog id="case-dialog" aria-labelledby="case-title">
+  <div class="dialog-inner">
+    <form method="dialog">
+      <button type="submit" class="close-dialog" aria-label="Close details" autofocus>×</button>
+    </form>
+    <img class="art-frame dialog-art" alt="" width="768" height="512" />
+    <div class="dialog-copy">
+      <p class="case-meta" id="case-meta"></p>
+      <h2 id="case-title"></h2>
+      <div id="case-description"></div>
+      <p class="art-credit" id="art-credit" hidden></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#case-dialog");
+  const art = dialog?.querySelector<HTMLImageElement>(".dialog-art");
+  const meta = dialog?.querySelector<HTMLElement>("#case-meta");
+  const title = dialog?.querySelector<HTMLElement>("#case-title");
+  const description = dialog?.querySelector<HTMLElement>("#case-description");
+  const credit = dialog?.querySelector<HTMLElement>("#art-credit");
+
+  if (dialog && typeof dialog.showModal === "function" && art && meta && title && description && credit) {
+    document.querySelectorAll<HTMLElement>("[data-project-open]").forEach(trigger => {
+      const project = trigger.closest<HTMLElement>("[data-project]");
+      const details = trigger.closest<HTMLDetailsElement>("[data-project-details]");
+      const image = project?.querySelector<HTMLImageElement>("[data-project-image]");
+      const content = project?.querySelector("[data-project-description]");
+      if (!project || !image || !content) return;
+
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.addEventListener("click", event => {
+        event.preventDefault();
+        art.src = image.src;
+        art.alt = image.alt;
+        title.textContent = project.querySelector("[data-project-name]")?.textContent?.trim() ?? "";
+        meta.textContent = project.querySelector("[data-project-meta]")?.textContent?.trim() ?? "";
+        description.replaceChildren(...Array.from(content.childNodes, node => node.cloneNode(true)));
+        const label = project.querySelector("[data-project-art]")?.textContent?.trim();
+        credit.textContent = label ?? "";
+        credit.hidden = !label;
+        if (details) details.open = false;
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    });
+
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

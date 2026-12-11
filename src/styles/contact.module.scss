@@ -1,21 +1,22 @@
-/* Локальная палитра Veinspire — только для этого блока */
 .wrap {
-  --vs-brand-400: #B72828;
-  --vs-brand-500: #8B1E1E; /* акцент (Jobs) */
-  --vs-brand-600: #7A1919;
-  --vs-brand-700: #5E1111;
+  --vs-brand-400: var(--accent);
+  --vs-brand-500: var(--accent);
+  --vs-brand-700: var(--accent-dark);
 
-  --vs-ink-900:  #EDEDED;
-  --vs-ink-800:  #D8D8D8;
-  --vs-ink-700:  #BDBDBD;
+  --vs-ink-900: var(--ink);
+  --vs-ink-800: var(--muted);
+  --vs-ink-700: var(--muted);
 
-  --vs-paper-0:  #0B0B0B;
-  --vs-paper-50: #121212;
+  --vs-paper-50: var(--line);
 
   /* Центровка всего блока */
   display: grid;
   place-items: center;
   padding: clamp(24px, 6vw, 64px);
+}
+
+@media (max-width: 360px) {
+  .wrap { padding-inline: 8px; }
 }
 
 /* Внутренний контейнер — узкая колонка по центру */
@@ -28,8 +29,9 @@
   text-align: center;
   color: var(--vs-ink-900);
   font-size: clamp(36px, 5vw, 64px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
   margin: 0 0 28px;
 }
 
@@ -94,9 +96,9 @@
   justify-content: center;
   height: 56px;
   padding: 0 28px;
-  border-radius: 18px;
+  border-radius: .3rem;
   border: 0;
-  background: linear-gradient(180deg, var(--vs-brand-500), var(--vs-brand-700));
+  background: var(--vs-brand-500);
   color: #fff;
   font-weight: 700;
   letter-spacing: .02em;
@@ -108,8 +110,8 @@
   &:active:not(:disabled){ transform: translateY(0); filter: brightness(.98); }
   &:disabled{
     cursor: not-allowed;
-    background: #2b2b2b;
-    color: #9b9b9b;
+    background: #e6dbd2;
+    color: #685f5b;
     box-shadow: none;
   }
 }
@@ -154,6 +156,8 @@
 }
 
 .successPanel {
+  --vs-ink-900: #fff9f5;
+  --vs-ink-800: #ddd0cf;
   position: relative;
   isolation: isolate;
   overflow: hidden;
