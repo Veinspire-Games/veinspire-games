@@ -1,37 +1,59 @@
 ---
 import styles from "../styles/contact.module.scss";
 const FORM_ACTION = "https://formspree.io/f/xldnqarq";
+const contactEmail = "contact@veinspire-games.com";
 ---
 
-<section id="contact" class={styles.wrap}>
-  <div class={styles.inner}>
-    <h1 class={styles.title}>Contact</h1>
+<section id="contact" class:list={["shell", styles.wrap]} aria-labelledby="contact-title">
+  <div class={styles.intro}>
+    <h1 id="contact-title" class={styles.title}>Tell us what you’re building.</h1>
+    <p>Share your game, the milestone you’re working toward, and where you’d like us to help.</p>
+    <a class={styles.email} href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a>
+  </div>
 
-    <form id="contact-form" class={styles.form} action={FORM_ACTION} method="POST" novalidate>
+  <div class={styles.panel}>
+    <form id="contact-form" action={FORM_ACTION} method="POST" novalidate aria-labelledby="inquiry-title">
+      <h2 id="inquiry-title" class={styles.panelTitle}>Project inquiry</h2>
       <!-- Honeypot -->
       <input type="text" name="_gotcha" class={styles.gotcha} tabindex="-1" autocomplete="off" />
 
-      <div class={styles.row}>
-        <label class={styles.label} for="name">Name</label>
-        <input class={styles.input} id="name" name="name" type="text" required />
+      <div class={styles.fields}>
+        <div>
+          <label class={styles.label} for="name">Name</label>
+          <input class={styles.input} id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div>
+          <label class={styles.label} for="company">Company</label>
+          <input class={styles.input} id="company" name="company" type="text" autocomplete="organization" required />
+        </div>
+        <div class={styles.fullRow}>
+          <label class={styles.label} for="email">Email</label>
+          <input class={styles.input} id="email" name="email" type="email" inputmode="email" autocomplete="email" required />
+        </div>
+        <div class={styles.fullRow}>
+          <label class={styles.label} for="message">Message</label>
+          <textarea class={styles.textarea} id="message" name="message" rows="4" required></textarea>
+        </div>
       </div>
 
-      <div class={styles.row}>
-        <label class={styles.label} for="company">Company</label>
-        <input class={styles.input} id="company" name="company" type="text" required />
+      <div class={styles.checks}>
+        <label class={styles.checkLine}>
+          <input id="consent1" name="privacy_acknowledged" value="yes" type="checkbox" class={styles.checkbox} required />
+          <span>
+            I have read the <a href="/privacy/" target="_blank" rel="noopener">Privacy&nbsp;Notice</a>
+            and understand how my data will be used to respond to this request.
+          </span>
+        </label>
+
+        <label class={styles.checkLine}>
+          <input id="consent2" name="marketing_consent" value="yes" type="checkbox" class={styles.checkbox} />
+          <span>
+            Optional: I agree to receive occasional marketing communications from Veinspire Games.
+            I can withdraw this consent at any time.
+          </span>
+        </label>
       </div>
 
-      <div class={styles.row}>
-        <label class={styles.label} for="email">Email</label>
-        <input class={styles.input} id="email" name="email" type="email" inputmode="email" autocomplete="email" required />
-      </div>
-
-      <div class={styles.row}>
-        <label class={styles.label} for="message">Message</label>
-        <textarea class={styles.textarea} id="message" name="message" rows="6" required></textarea>
-      </div>
-
-      <!-- reCAPTCHA: скрыта до валидности формы -->
       <div id="captchaWrap" class={styles.captchaWrap} hidden>
         <div
           id="g-recaptcha"
@@ -48,26 +70,7 @@ const FORM_ACTION = "https://formspree.io/f/xldnqarq";
         </p>
       </div>
 
-      <button id="submitBtn" class={styles.submit} type="submit" disabled>Submit</button>
-
-      <div class={styles.checks}>
-        <label class={styles.checkLine}>
-          <input id="consent1" name="privacy_acknowledged" value="yes" type="checkbox" class={styles.checkbox} required />
-          <span>
-            I have read the <a href="/privacy" target="_blank" rel="noopener">Privacy&nbsp;Notice</a>
-            and understand how my data will be used to respond to this request.
-          </span>
-        </label>
-
-        <label class={styles.checkLine}>
-          <input id="consent2" name="marketing_consent" value="yes" type="checkbox" class={styles.checkbox} />
-          <span>
-            Optional: I agree to receive occasional marketing communications from Veinspire Games.
-            I can withdraw this consent at any time.
-          </span>
-        </label>
-      </div>
-
+      <button id="submitBtn" class={`button ${styles.submit}`} type="submit" disabled><span id="submit-label">Send inquiry</span> <span aria-hidden="true">→</span></button>
       <div id="form-status" class={styles.status} role="status" aria-live="polite"></div>
     </form>
 
@@ -84,12 +87,11 @@ const FORM_ACTION = "https://formspree.io/f/xldnqarq";
           <path d="m5 12.5 4.25 4.25L19 7" />
         </svg>
       </div>
-      <p class={styles.successEyebrow}>Submission complete</p>
       <h2 class={styles.successTitle}>Message sent</h2>
       <p class={styles.successText}>
-        Thanks for reaching out. Your message is safely on its way, and we’ll get back to you as soon as possible.
+        Thanks for reaching out. We’ll get back to you by email.
       </p>
-      <button id="sendAnotherBtn" class={styles.secondaryButton} type="button">Send another message</button>
+      <button id="sendAnotherBtn" class="button" type="button">Send another message</button>
     </div>
   </div>
 </section>
@@ -102,6 +104,7 @@ const FORM_ACTION = "https://formspree.io/f/xldnqarq";
 
   const form = $("contact-form");
   const submitBtn = $("submitBtn");
+  const submitLabel = $("submit-label");
   const statusEl = $("form-status");
   const successEl = $("form-success");
   const sendAnotherBtn = $("sendAnotherBtn");
@@ -133,16 +136,25 @@ const FORM_ACTION = "https://formspree.io/f/xldnqarq";
       return !!(captcha && typeof captcha.getResponse === "function" && captcha.getResponse().length);
     };
 
+    const captchaError = "The spam check could not load. Please refresh the page or email us directly.";
+    let captchaUnavailable = false;
+
     const updateUI = () => {
       const readyForCaptcha = fieldsValid() && privacyAcknowledged();
+      const verified = captchaValid();
       captchaWrap.hidden = !readyForCaptcha;
-      submitBtn.disabled = !readyForCaptcha || !captchaValid();
+      submitBtn.disabled = !readyForCaptcha || !verified;
+      if (readyForCaptcha && captchaUnavailable && !verified) statusEl.textContent = captchaError;
+      else if (statusEl.textContent === captchaError) statusEl.textContent = "";
     };
 
-    window.onCaptchaCompleted = updateUI;
+    window.onCaptchaCompleted = () => {
+      captchaUnavailable = false;
+      updateUI();
+    };
     window.onCaptchaExpired = updateUI;
     window.onCaptchaError = () => {
-      statusEl.textContent = "The spam check could not load. Please refresh the page or email us directly.";
+      captchaUnavailable = true;
       updateUI();
     };
 
@@ -188,7 +200,7 @@ const FORM_ACTION = "https://formspree.io/f/xldnqarq";
       e.preventDefault();
       statusEl.textContent = "Sending your message…";
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending…";
+      if (submitLabel) submitLabel.textContent = "Sending…";
       form.setAttribute("aria-busy", "true");
 
       try {
@@ -220,7 +232,7 @@ const FORM_ACTION = "https://formspree.io/f/xldnqarq";
         statusEl.textContent = "Oops! There was a problem submitting your form.";
         submitBtn.disabled = false;
       } finally {
-        submitBtn.textContent = "Submit";
+        if (submitLabel) submitLabel.textContent = "Send inquiry";
         form.removeAttribute("aria-busy");
       }
     });
