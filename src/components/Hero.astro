@@ -1,39 +1,97 @@
----
-/**
- * HERO секция "как у рефа":
- * - полноэкранный фон (cover) + мягкий затемняющий градиент
- * - центрированный блок: H1 (3 строки), абзац, кнопка "Learn More" с круглой иконкой
- * - плавный скролл к следующему блоку (href="#about")
- *
- * Как сменить фон:
- *   в hero.module.scss у .hero задаётся переменная --hero-bg: url('/images/hero.jpg')
- *   либо пробросить прямо на секции: <section class={s.hero} style="--hero-bg:url('/path.jpg')">
- */
-import s from "../styles/hero.module.scss";
----
-
-<section id="hero" class={s.hero} aria-label="Hero">
-  <div class={s.overlay} aria-hidden="true"></div>
-
-  <div class={`container ${s.center}`}>
-    <h1 class={s.title}>
-      Senior UE5 co‑development.<br/>
-      Clear scope.<br/>
-      Direct ownership.
-    </h1>
-
-    <p class={s.lead}>
-      We help funded PC and console teams deliver gameplay features,<br/>
-      world and quest content, optimization, and milestone recovery.
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <img class="hero-image" src="/assets/hero/hero-city.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+  <div class="hero-content">
+    <h1 id="hero-title">Full game development and co-development</h1>
+    <p>
+      Veinspire Games is a small game development studio. We build games from concept through production, create playable prototypes, demos and vertical slices, and deliver defined gameplay, level and quest work inside existing projects.
     </p>
-
-    <a href="#about" class={s.learn} aria-label="Learn more">
-      <span class={s.pill} aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-      <span class={s.learnText}>Learn More</span>
-    </a>
+    <div class="actions">
+      <a class="primary" href="/contact/">Discuss your project <span aria-hidden="true">→</span></a>
+      <a class="secondary" href="#featured-work">View selected work</a>
+    </div>
   </div>
 </section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+    min-height: clamp(28rem, 70svh, 45rem);
+    padding-block: clamp(3.5rem, 9vw, 7.5rem);
+    background: #171216;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #130e13f7 4%, #130e13e0 42%, #130e1375 75%, #130e1345),
+      linear-gradient(0deg, #0b0b0bf2, transparent 38%);
+  }
+
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+  }
+
+  .hero-content {
+    width: min(1200px, calc(100% - clamp(2rem, 8vw, 8rem)));
+    margin-inline: auto;
+  }
+
+  h1 {
+    max-width: 14ch;
+    margin: 0 0 1.2rem;
+    color: #fff5f0;
+    font-size: clamp(2.75rem, 6.6vw, 6.2rem);
+    font-weight: 820;
+    line-height: .99;
+    letter-spacing: -.062em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 38rem;
+    margin: 0;
+    color: #e9dce0;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.62;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1.55rem;
+  }
+
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .85rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: .35rem;
+    font-weight: 750;
+  }
+
+  .primary { color: #211619; background: #f0b5a8; }
+  .primary:hover { background: #ffe1d6; }
+  .actions .secondary { color: #fff5f0; background: #22171cb3; border-color: #b99b9f; }
+  .actions .secondary:hover { background: #3e3037; }
+  a:focus-visible { outline: 2px solid #f7b7a6; outline-offset: .3rem; }
+
+  @media (max-width: 600px) {
+    .hero::after { background: linear-gradient(90deg, #130e13f5 0%, #130e13b8 100%), linear-gradient(0deg, #0b0b0b, transparent 65%); }
+    h1 { max-width: 100%; }
+  }
+</style>

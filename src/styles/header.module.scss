@@ -36,6 +36,11 @@
   transition: background var(--dur-s) var(--easing), box-shadow var(--dur-s) var(--easing);
   background: transparent;
 
+  &[data-theme="portfolio"] {
+    background: #151215;
+    border-bottom: 1px solid #382d34;
+  }
+
   &[data-state="compact"] {
   background: var(--ink-900);
     box-shadow: 0 2px 12px rgba(0,0,0,.25);
@@ -80,6 +85,13 @@
 /* по умолчанию показываем тёмную версию (для прозрачного/светлого фона) */
 .logoImgDark { display: inline-block; }
 .logoImgLight { display: none; }
+
+:global(#site-header[data-theme="portfolio"]) {
+  .logoImgDark { display: none; }
+  .logoImgLight { display: inline-block; }
+  .inner { height: 76px; }
+  .logoImg { width: 74px; height: 74px; }
+}
 
 /* когда хедер в компактном чёрном состоянии — показываем светлую версию */
 :global(#site-header[data-state="compact"]) {

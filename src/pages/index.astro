@@ -1,26 +1,63 @@
 ---
 import Layout from "../layouts/MainLayout.astro";
 import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Values from "../components/Values.astro";
-import ProjectsCarousel from "../components/ProjectsCarousel.astro";
-import SolutionsAccordion from "../components/SolutionsAccordion.astro";
-import TalkCta from "../components/TalkCta.astro";
-
-import Footer from "../components/Footer.astro";
+import PortfolioGrid from "../components/PortfolioGrid.astro";
 import BackOneSection from "../components/BackOneSection.astro";
+import { ownGame, portfolio, services } from "../projects/portfolio";
+import styles from "../styles/showcase.module.scss";
+
+const featured = portfolio.filter(project => project.featured);
 ---
 <Layout
-  title="Veinspire Games — Senior UE5 Co-Development"
-  description="Founder-led Unreal Engine 5 co-development for gameplay features, world and quest content, optimization, and milestone support."
+  title="Veinspire Games — Full Game Development and Co-Development"
+  description="A small game development studio for full game production, playable prototypes, demos and vertical slices, and co-development."
+  portfolioNavigation
 >
-  <main>
-    <Hero />
-    <About />
-    <Values />
-    <ProjectsCarousel />
-    <SolutionsAccordion />
-    <TalkCta />
-  </main>
+  <Hero />
+
+  <section id="services" class:list={[styles.wrap, styles.section]} aria-labelledby="services-title">
+    <h2 id="services-title">How we can help</h2>
+    <div class={styles.services}>
+      {services.map(service => (
+        <article class={styles.service}>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="featured-work" class:list={[styles.wrap, styles.section]} aria-labelledby="featured-title">
+    <div class={styles.sectionHead}>
+      <h2 id="featured-title">Selected work</h2>
+      <a class={styles.textLink} href="/projects/">Explore the case catalogue <span aria-hidden="true">→</span></a>
+    </div>
+    <PortfolioGrid items={featured} featured />
+  </section>
+
+  <section id="our-games" class:list={[styles.wrap, styles.section]} aria-labelledby="games-title">
+    <h2 id="games-title">Our Games</h2>
+    <article class={styles.ownGame}>
+      <div class={styles.gameInfo}>
+        <p class={styles.status}>{ownGame.stage}</p>
+        <h3>{ownGame.title}</h3>
+        <p>{ownGame.description}</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="studio-rd" class:list={[styles.wrap, styles.section, styles.notes]} aria-labelledby="rd-title">
+    <div>
+      <h2 id="rd-title">Studio R&amp;D</h2>
+      <p>Editor tools, narrative systems and interaction prototypes we build to explore ideas for game production.</p>
+    </div>
+    <a class={styles.textLink} href="/projects/#studio-rd">Explore Studio R&amp;D <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class:list={[styles.wrap, styles.section, styles.contact]} aria-labelledby="contact-title">
+    <h2 id="contact-title">Tell us what you’re building</h2>
+    <p>Share what you’re making, the milestone you’re working toward, and where you need help.</p>
+    <a class={styles.button} href="/contact/">Discuss your project <span aria-hidden="true">→</span></a>
+  </section>
   <BackOneSection />
 </Layout>

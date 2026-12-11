@@ -1,0 +1,145 @@
+---
+import { services, type PortfolioCase } from "../projects/portfolio";
+
+interface Props {
+  items: PortfolioCase[];
+  featured?: boolean;
+}
+
+const { items, featured = false } = Astro.props;
+---
+
+<div data-portfolio>
+  {!featured && (
+    <div class="filters" role="group" aria-label="Filter projects by service" hidden data-filters>
+      <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+      {services.map(service => (
+        <button type="button" data-filter={service.id} aria-pressed="false">{service.title}</button>
+      ))}
+      <p class="count" aria-live="polite" data-project-count>{items.length} projects</p>
+    </div>
+  )}
+  <div class="project-grid">
+    {items.map(item => (
+      <article data-project data-services={item.services.join(" ")} id={featured ? undefined : item.id}>
+        <div class:list={["cover", item.services[0], { "has-image": item.image }]}>
+          {item.image && (
+            <>
+              <img src={item.image} alt="" loading="lazy" decoding="async" width="960" height="540" />
+              <span class="art-label">Illustrative artwork</span>
+            </>
+          )}
+          <span class="type">{item.label}</span>
+        </div>
+        <div class="project-body">
+          <p class="metadata">{[item.engine, item.platform].filter(Boolean).join(" · ")}</p>
+          <h3>{item.title}</h3>
+          <p class="description">{item.description}</p>
+          {featured && (
+            <a href={"/projects/#" + item.id} aria-label={"View case: " + item.title}>
+              View case <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-portfolio]").forEach(portfolio => {
+    const filters = portfolio.querySelector<HTMLElement>("[data-filters]");
+    const count = portfolio.querySelector<HTMLElement>("[data-project-count]");
+    if (!filters || !count) return;
+
+    const cards = Array.from(portfolio.querySelectorAll<HTMLElement>("[data-project]"));
+    const buttons = Array.from(filters.querySelectorAll<HTMLButtonElement>("button[data-filter]"));
+    filters.hidden = false;
+
+    buttons.forEach(button => button.addEventListener("click", () => {
+      const service = button.dataset.filter ?? "all";
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      cards.forEach(card => {
+        const services = card.dataset.services?.split(" ") ?? [];
+        card.hidden = service !== "all" && !services.includes(service);
+      });
+      const visible = cards.filter(card => !card.hidden).length;
+      count.textContent = visible + (visible === 1 ? " project" : " projects");
+    }));
+  });
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 1.6rem;
+  }
+
+  .filters[hidden], article[hidden] { display: none; }
+
+  .filters button {
+    cursor: pointer;
+    color: #eee9e6;
+    background: #1b181b;
+    border: 1px solid #42373e;
+    border-radius: .35rem;
+    padding: .65rem .85rem;
+    font: inherit;
+    font-size: .82rem;
+  }
+
+  .filters button[aria-pressed="true"] { background: #f2e9e3; color: #181518; border-color: #f2e9e3; }
+  .filters button:hover { border-color: #f2e9e3; }
+  .count { margin: 0 0 0 auto; color: #bfb4bc; font-size: .83rem; }
+  .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    scroll-margin-top: 120px;
+    background: #191719;
+    border: 1px solid #3b3036;
+    border-radius: .6rem;
+  }
+
+  article:target { border-color: #f1a097; }
+
+  .cover {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(88px, 12vw, 156px);
+    padding: 1rem;
+    isolation: isolate;
+    background: linear-gradient(115deg, #30262c, #191719);
+  }
+
+  .cover.full-game { background: linear-gradient(125deg, #613433, #221b21 85%); }
+  .cover.playable-builds { background: linear-gradient(125deg, #41354f, #201c25 85%); }
+  .cover.co-development { background: linear-gradient(125deg, #30453e, #1a2322 85%); }
+  .cover.has-image::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #14101518, #141015d9); }
+  .cover img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .type { padding: .35rem .55rem; background: #171417eb; color: #fff1ec; font-size: .76rem; line-height: 1.35; border: 1px solid #ffffff35; border-radius: .28rem; }
+  .art-label { position: absolute; top: .65rem; right: .7rem; padding: .25rem .4rem; background: #141015df; font-size: .65rem; color: #e5dadf; border-radius: .2rem; }
+  .project-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 1.2rem; }
+  .metadata { color: #eaa79f; font-size: .76rem; margin: 0 0 .55rem; }
+  h3 { font-size: clamp(1.1rem, 2vw, 1.42rem); line-height: 1.22; color: #fcf6f3; margin: 0 0 .55rem; }
+  .description { color: #c8bcc2; line-height: 1.55; font-size: .94rem; margin: 0 0 .35rem; }
+  .project-body a { display: inline-block; padding-top: 1rem; margin-top: auto; color: #ffd2c5; font-size: .85rem; font-weight: 700; }
+  .project-body a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #f7b7a6; outline-offset: 4px; }
+
+  @media (max-width: 850px) {
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 565px) {
+    .project-grid { grid-template-columns: 1fr; }
+    .count { width: 100%; margin: .25rem 0 0; }
+  }
+</style>

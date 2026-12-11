@@ -5,6 +5,9 @@
  */
 import styles from "../styles/header.module.scss";
 
+interface Props { portfolioNavigation?: boolean; }
+const { portfolioNavigation = false } = Astro.props;
+
 type NavLink = {
   label: string;
   href: string;
@@ -12,18 +15,25 @@ type NavLink = {
   kind?: "outline" | "primary";
 };
 
+const portfolioLinks: NavLink[] = portfolioNavigation ? [
+  { label: "Services", href: "/#services", kind: "outline" },
+  { label: "Our Games", href: "/#our-games", kind: "outline" },
+] : [];
+
 const desktopLinks: NavLink[] = [
+  ...portfolioLinks,
   { label: "Projects", href: "/projects", external: false, kind: "outline" },
   {
     label: "Jobs",
     href: "https://www.linkedin.com/company/veinspire-games/jobs/?viewAsMember=true",
     external: true,
-    kind: "primary",
+    kind: portfolioNavigation ? "outline" : "primary",
   },
-  { label: "Contacts", href: "/contact", external: false, kind: "outline" },
+  { label: "Contacts", href: "/contact", external: false, kind: portfolioNavigation ? "primary" : "outline" },
 ];
 
 const mobileLinks: NavLink[] = [
+  ...portfolioLinks,
   { label: "Projects", href: "/projects" },
   {
     label: "Jobs",
@@ -37,7 +47,7 @@ const mobileLinks: NavLink[] = [
 const logoDarkUrl  = "/assets/veinspire-logo-dark.png";
 const logoLightUrl = "/assets/veinspire-logo-light.png";
 ---
-<header id="site-header" class={`${styles.header}`} aria-label="Site Header" data-state="large">
+<header id="site-header" class={styles.header} aria-label="Site Header" data-state="large" data-theme={portfolioNavigation ? "portfolio" : undefined}>
   <div class={styles.inner}>
     <!-- ЛОГО -->
     <a href="/" class={styles.logo} aria-label="Veinspire Games — Home">

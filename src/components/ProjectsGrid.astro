@@ -2,8 +2,7 @@
 import s from "../styles/projects-grid.module.scss";
 import type { Project } from "../projects/projectData.ts";
 
-type GridItem = { Comp: any; data: Project };
-export interface Props { items: GridItem[]; title?: string; }
+export interface Props { items: Project[]; title?: string; }
 
 const { items = [], title = "Projects" } = Astro.props;
 ---
@@ -11,7 +10,7 @@ const { items = [], title = "Projects" } = Astro.props;
   {title && <h2 class={s.heading}>{title}</h2>}
 
   <ul class={s.list} role="list">
-    {items.map(({ data }, i) => (
+    {items.map((data, i) => (
       <li class={s.item} role="listitem">
         <button
           class={s.tile}
