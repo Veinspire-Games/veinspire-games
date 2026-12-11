@@ -38,7 +38,14 @@ img { display: block; max-width: 100%; }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
 .logo { display: flex; align-items: center; gap: .6rem; font-size: .96rem; font-weight: 750; letter-spacing: -.02em; }
-.logo img { width: 54px; height: 38px; object-fit: contain; }
+.logo img {
+  width: 54px;
+  height: auto;
+  /* Show the emblem above the lettering in the 207 × 106 source. */
+  aspect-ratio: 207 / 103;
+  object-fit: cover;
+  object-position: top;
+}
 .site-header nav { display: flex; align-items: center; gap: clamp(1.3rem, 3vw, 2.6rem); }
 .site-header nav > a:not(.button) { font-size: .94rem; font-weight: 640; }
 .site-header nav > a:not(.button):hover, .text-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
@@ -154,7 +161,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 680px) {
   .header-inner { min-height: 62px; }
-  .logo img { width: 46px; height: 31px; }
+  .logo img { width: 46px; }
   .menu-toggle { display: inline-flex; align-items: center; gap: .55rem; min-height: 42px; padding: .35rem .65rem; color: var(--ink); border: 1px solid var(--line); border-radius: .28rem; background: var(--surface); cursor: pointer; }
   .site-header nav { flex-wrap: wrap; gap: .2rem; }
   .site-header nav[data-open] { position: absolute; inset: 100% 0 auto; display: none; flex-direction: column; align-items: stretch; padding: .75rem 1rem; background: var(--paper); border-bottom: 1px solid var(--line); }
